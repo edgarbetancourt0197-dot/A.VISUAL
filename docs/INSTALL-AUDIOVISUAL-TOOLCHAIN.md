@@ -8,10 +8,11 @@ chmod +x scripts/install-audiovisual-toolchain.sh
 ```
 
 The installer:
-- Installs the verified Codex-compatible skills into this project using the `skills` CLI.
-- Clones the reusable source repositories into `.tools/upstream/` for reference and local use.
+- Installs Codex-compatible skills for ReelForge, Animated Diagrams, Design Engineering, Huashu Design, the HyperFrames Motion Library, SaaS Motion Kit, Product Launch Motion, and HyperFrames.
+- Clones the upstream source repositories into `.tools/upstream/`.
+- Installs the HyperFrames Student Kit with its documented `npm ci`, `npm run setup`, and `npm test` steps.
 - Installs `tegaki` as an npm dependency.
-- Checks Node.js and FFmpeg prerequisites.
+- Checks Node.js, FFmpeg and ffprobe prerequisites.
 
 After installation:
 
@@ -19,18 +20,10 @@ After installation:
 npx hyperframes doctor
 ```
 
-If HyperFrames is not on the PATH through the installed skill/runtime, use:
+## OpenAI HyperFrames plugin
 
-```bash
-npx hyperframes --help
-```
-
-## Not included automatically
-
-- `nateherkai/hyperframes-student-kit`: the repository could not be reliably read or verified during setup. The installer intentionally skips it rather than cloning an uncertain source.
-- `openai/plugins`: the OpenAI plugin is a plugin bundle, not an ordinary skill package. Its README identifies `heygen-com/hyperframes` as the canonical source for the HyperFrames skills, which the installer installs directly.
-- Third-party assets, footage, fonts, music and renders are not copied into this repository.
+The OpenAI Plugins repository describes the HyperFrames plugin and lists five skills: HyperFrames authoring, CLI, registry, GSAP, and website-to-HyperFrames. Its README says the canonical source for those skills is `heygen-com/hyperframes`; the installer installs that canonical skill source rather than copying the whole OpenAI Plugins monorepo into this project.
 
 ## Important
 
-The installer downloads and runs third-party skill installer code via `npx skills add`, then clones public repositories. Review upstream licenses and scripts before commercial deployment. It does not overwrite the existing Astro application.
+The installer downloads and runs third-party skill installer code via `npx skills add`, clones public repositories, and runs the Student Kit's documented setup and tests. Review upstream licenses and scripts before commercial deployment. It does not overwrite the existing Astro application. It does not install API keys or upload footage.
